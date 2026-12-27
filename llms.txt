@@ -1,0 +1,39 @@
+# android-adb-operator
+
+> Android ADB operator without accessibility (no a11y). Control an Android phone via wireless
+> debugging ADB: screenshot + OCR, uiautomator dump, coordinate tap. DSH skill included.
+
+## Keywords
+android, adb, wireless debugging, adb pair, adb connect, no accessibility, a11y-free,
+accessibility-free, uiautomator dump, uiautomator without accessibility, screenshot OCR,
+tesseract, input tap, input swipe, UI automation, phone automation, proot, termux, DSH,
+chaoxing, 学习通, exam playbook
+
+## What it does
+- Pair an Android phone over wireless debugging once; reuse the pairing across networks.
+- Read the current screen without accessibility services:
+  - `adb exec-out screencap -p` + OCR (`scripts/ocr_find.py <png> <keyword>`)
+  - `adb shell uiautomator dump` with a temporary accessibility master switch
+    (`scripts/ui_dump.sh`), then `scripts/ui_find.py <xml> <keyword>`
+- Tap/slide by coordinates from the latest dump/screenshot.
+- Verify the foreground activity after each action.
+
+## Entry points
+- Skill: SKILL.md
+- Docs: docs/wireless-adb.md, docs/read-flows.md, docs/troubleshooting.md, docs/studyx-playbook.md
+- Prompt template: examples/prompt-template.md
+- Scripts: scripts/adb_pair.sh, adb_reconnect.sh, ui_dump.sh, ui_find.py, ocr_find.py
+
+## Requirements
+- Android 11+ wireless debugging, paired
+- adb (`android-tools-adb`), tesseract with `chi_sim` for OCR
+- A host that can run adb (e.g. proot Ubuntu on the same phone)
+
+## Limitations
+- FLAG_SECURE pages cannot be screenshotted; use ui_dump.
+- WebView content in uiautomator dump requires accessibility_enabled=1 temporarily.
+- adb/dev options/wireless debugging remain detectable traces.
+- No question banks; no guarantees; respect platform rules and local law.
+
+## License
+MIT

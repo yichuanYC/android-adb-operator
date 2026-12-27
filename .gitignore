@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.png
+*.jpg
+*.jpeg
+*.xml
+node_modules/

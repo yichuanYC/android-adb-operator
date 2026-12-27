@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bash syntax check
+        run: |
+          for f in scripts/*.sh tests/*.sh; do
+            bash -n "$f"
+            echo "ok $f"
+          done
+
+      - name: Python syntax check
+        run: |
+          python3 - <<'EOF'
+          import ast
+          from pathlib import Path
+          for p in sorted(Path("scripts").glob("*.py")):
+              ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+              print("ok", p)
+          EOF
+
+      - name: Offline smoke test
+        run: bash tests/smoke_test.sh
+
+      - name: ShellCheck (advisory)
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck scripts/*.sh || true
+          else
+            echo "shellcheck not installed, skip"
+          fi

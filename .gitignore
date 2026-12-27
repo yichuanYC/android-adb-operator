@@ -6,4 +6,5 @@ __pycache__/
 *.jpg
 *.jpeg
 *.xml
+!examples/sample_ui.xml
 node_modules/
